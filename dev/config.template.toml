@@ -24,7 +24,7 @@ allow_override = false
 
 # Per-model pricing (USD per 1M tokens)
 # Uncomment and customize to override default pricing
-# [cost.prices."anthropic/claude-sonnet-4-20250514"]
+# [cost.prices."anthropic/claude-sonnet-4.6"]
 # input = 3.0
 # output = 15.0
 #

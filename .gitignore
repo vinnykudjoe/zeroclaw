@@ -28,6 +28,10 @@ docker-compose.override.yml
 # Environment files (may contain secrets)
 .env
 
+# Secrets - never commit these
+config.toml
+secrets/
+
 # Python virtual environments
 
 .venv/
@@ -44,8 +48,22 @@ venv/
 *.key
 *.pem
 credentials.json
+
+# Build artifacts
+*.log
+
+# Docker
+.dockerignore
+
+# OS
+Thumbs.db
+desktop.ini
 .worktrees/
 .zeroclaw/*
+
+# Editor
+.vscode/settings.json
+.idea/
 
 # Claude Code project settings (machine-specific directory config)
 .claude/settings.json

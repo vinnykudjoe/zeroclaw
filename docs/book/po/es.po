@@ -10234,9 +10234,9 @@ msgstr "Inicia una sesión de chat interactiva con el proveedor de IA configurad
 msgid ""
 "Examples: zeroclaw agent                              # interactive session "
 "zeroclaw agent -m \"Summarize today's logs\"  # single message zeroclaw "
-"agent -p anthropic --model claude-sonnet-4-20250514 zeroclaw agent --"
+"agent -p anthropic --model claude-sonnet-4.6 zeroclaw agent --"
 "peripheral nucleo-f401re:/dev/ttyACM0"
-msgstr "Ejemplos: zeroclaw agent                              # sesión interactiva zeroclaw agent -m \"Resumen de los registros de hoy\"  # mensaje único zeroclaw agent -p anthropic --model claude-sonnet-4-20250514 zeroclaw agent --peripheral nucleo-f401re:/dev/ttyACM0"
+msgstr "Ejemplos: zeroclaw agent                              # sesión interactiva zeroclaw agent -m \"Resumen de los registros de hoy\"  # mensaje único zeroclaw agent -p anthropic --model claude-sonnet-4.6 zeroclaw agent --peripheral nucleo-f401re:/dev/ttyACM0"
 
 #: src/reference/cli.md:179
 msgid "**Usage:** `zeroclaw agent [OPTIONS]`"

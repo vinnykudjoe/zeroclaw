@@ -1,0 +1,49 @@
+workspace_dir = "/zeroclaw-data/workspace"
+config_path = "/zeroclaw-data/.zeroclaw/config.toml"
+api_key = ""
+default_provider = "openrouter"
+default_model = "anthropic/claude-sonnet-4.6"
+default_temperature = 0.7
+
+[memory]
+backend = "postgres"
+auto_save = true
+embedding_provider = "none"
+vector_weight = 0.7
+keyword_weight = 0.3
+
+[storage.provider.config]
+provider = "postgres"
+db_url = ""
+schema = "public"
+table = "memories"
+connect_timeout_secs = 15
+
+[gateway]
+port = 42617
+host = "0.0.0.0"
+allow_public_bind = true
+require_pairing = false
+password = ""
+web_dist_dir = "/zeroclaw-data/web/dist"
+
+[autonomy]
+level = "supervised"
+workspace_only = true
+allowed_commands = ["git", "curl", "ls", "cat", "grep", "python3", "node", "npm"]
+forbidden_paths = ["/etc", "/root", "/proc", "/sys", "~/.ssh", "~/.gnupg", "~/.aws"]
+auto_approve = ["file_read", "file_write", "file_edit", "memory_recall", "memory_store", "web_search_tool", "web_fetch", "calculator", "glob_search", "content_search", "image_info", "weather", "git_operations"]
+
+[runtime]
+kind = "native"
+
+[tunnel]
+provider = "none"
+
+[secrets]
+encrypt = true
+
+[skills]
+open_skills_enabled = true
+open_skills_dir = "/zeroclaw-data/workspace/skills"
+prompt_injection_mode = "trust"

@@ -1,0 +1,53 @@
+services:
+  - type: web
+    name: zeroclaw
+    runtime: docker
+    repo: https://github.com/vinnykudjoe/zeroclaw.git
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    buildTarget: release
+    plan: free
+    region: ohio
+    healthCheckPath: /health
+    envVars:
+      - key: API_KEY
+        sync: false
+      - key: ZEROCLAW_DEFAULT_MODEL
+        value: anthropic/claude-sonnet-4.6
+      - key: ZEROCLAW_DEFAULT_PROVIDER
+        value: openrouter
+      - key: ZEROCLAW_REQUIRE_PAIRING
+        value: "false"
+      - key: ZEROCLAW_ALLOW_PUBLIC_BIND
+        value: "true"
+      - key: ZEROCLAW_GATEWAY_HOST
+        value: "0.0.0.0"
+      - key: ZEROCLAW_GATEWAY_PORT
+        value: "42617"
+      - key: ZEROCLAW_GATEWAY_PASSWORD
+        sync: false
+      - key: ZEROCLAW_MEMORY_BACKEND
+        value: postgres
+      - key: ZEROCLAW_DB_URL
+        fromDatabase:
+          name: zeroclaw-db
+          property: connectionString
+      - key: DATABASE_URL
+        fromDatabase:
+          name: zeroclaw-db
+          property: connectionString
+      - key: ZEROCLAW_OPEN_SKILLS_ENABLED
+        value: "true"
+      - key: ZEROCLAW_SKILLS_DIR
+        value: /zeroclaw-data/workspace/skills
+      - key: ZEROCLAW_AUTONOMY_LEVEL
+        value: supervised
+      - key: ZEROCLAW_ENCRYPT_SECRETS
+        value: "true"
+
+databases:
+  - name: zeroclaw-db
+    plan: free
+    region: ohio
+    databaseName: zeroclaw
+    user: zeroclaw_user

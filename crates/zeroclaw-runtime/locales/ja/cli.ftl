@@ -96,7 +96,7 @@ cli-agent-long-about =
     例:
     zeroclaw agent                              # インタラクティブセッション
     zeroclaw agent -m "Summarize today's logs"  # 単一メッセージ
-    zeroclaw agent -p anthropic --model claude-sonnet-4-20250514
+    zeroclaw agent -p anthropic --model claude-sonnet-4.6
     zeroclaw agent --peripheral nucleo-f401re:/dev/ttyACM0
 cli-gateway-long-about =
     ゲートウェイサーバー（webhook、websocket）を管理します。

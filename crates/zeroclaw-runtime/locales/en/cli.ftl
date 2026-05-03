@@ -127,7 +127,7 @@ cli-agent-long-about =
     Examples:
       zeroclaw agent                              # interactive session
       zeroclaw agent -m "Summarize today's logs"  # single message
-      zeroclaw agent -p anthropic --model claude-sonnet-4-20250514
+      zeroclaw agent -p anthropic --model claude-sonnet-4.6
       zeroclaw agent --peripheral nucleo-f401re:/dev/ttyACM0
 
 cli-gateway-long-about =

@@ -535,7 +535,7 @@ output = 15.0
 input = 0.15
 output = 0.6
 
-[cost.prices."anthropic/claude-sonnet-4-20250514"]
+[cost.prices."anthropic/claude-sonnet-4.6"]
 input = 3.0
 output = 15.0
 

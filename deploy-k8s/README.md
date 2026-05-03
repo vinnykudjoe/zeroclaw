@@ -63,7 +63,7 @@ Edit `configmap.yaml` to change runtime settings:
 | Setting | Field | Default |
 | ------- | ----- | ------- |
 | LLM provider | `default_provider` | `anthropic` |
-| Model | `default_model` | `claude-sonnet-4-20250514` |
+| Model | `default_model` | `claude-sonnet-4.6` |
 | Temperature | `default_temperature` | `0.7` |
 | Autonomy level | `autonomy.level` | `supervised` |
 

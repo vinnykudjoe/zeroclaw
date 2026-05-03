@@ -578,7 +578,7 @@ mod tests {
             "writer".to_string(),
             DelegateAgentConfig {
                 provider: "openrouter".to_string(),
-                model: "anthropic/claude-sonnet-4-20250514".to_string(),
+                model: "anthropic/claude-sonnet-4.6".to_string(),
                 system_prompt: Some("You are a technical writer.".to_string()),
                 api_key: Some("test-key".to_string()),
                 temperature: Some(0.5),

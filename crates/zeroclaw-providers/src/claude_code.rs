@@ -383,7 +383,7 @@ mod tests {
     #[test]
     fn should_forward_model_standard() {
         assert!(ClaudeCodeProvider::should_forward_model(
-            "claude-sonnet-4-20250514"
+            "claude-sonnet-4.6"
         ));
         assert!(ClaudeCodeProvider::should_forward_model(
             "claude-3.5-sonnet"

@@ -171,7 +171,7 @@ Any endpoint that claims OpenAI chat-completions compatibility should work — i
 ```toml
 [providers.models.openrouter]
 kind = "openrouter"
-model = "anthropic/claude-sonnet-4-20250514"   # openrouter's vendor/model form
+model = "anthropic/claude-sonnet-4.6"   # openrouter's vendor/model form
 api_key = "sk-or-..."
 ```
 

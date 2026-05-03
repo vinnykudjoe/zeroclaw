@@ -2082,7 +2082,7 @@ fn get_default_pricing() -> std::collections::HashMap<String, ModelPricing> {
 
     // Anthropic models
     prices.insert(
-        "anthropic/claude-sonnet-4-20250514".into(),
+        "anthropic/claude-sonnet-4.6".into(),
         ModelPricing {
             input: 3.0,
             output: 15.0,
@@ -5988,7 +5988,7 @@ pub struct ReliabilityConfig {
     #[serde(default)]
     pub api_keys: Vec<String>,
     /// Per-model fallback chains. When a model fails, try these alternatives in order.
-    /// Example: `{ "claude-opus-4-20250514" = ["claude-sonnet-4-20250514", "gpt-4o"] }`
+    /// Example: `{ "claude-opus-4-20250514" = ["claude-sonnet-4.6", "gpt-4o"] }`
     #[serde(default)]
     pub model_fallbacks: std::collections::HashMap<String, Vec<String>>,
     /// Initial backoff for channel/daemon restarts.
@@ -11127,10 +11127,11 @@ impl Config {
         }
 
         // Provider override precedence:
-        // 1) ZEROCLAW_PROVIDER always wins when set.
+        // 1) ZEROCLAW_PROVIDER or ZEROCLAW_DEFAULT_PROVIDER always wins when set.
         // 2) ZEROCLAW_MODEL_PROVIDER/MODEL_PROVIDER (Codex app-server style).
         // 3) Legacy PROVIDER is honored only when config still uses default provider.
         if let Ok(provider) = std::env::var("ZEROCLAW_PROVIDER")
+            .or_else(|_| std::env::var("ZEROCLAW_DEFAULT_PROVIDER"))
             && !provider.is_empty()
         {
             self.providers.fallback = Some(provider);
@@ -11150,8 +11151,10 @@ impl Config {
             }
         }
 
-        // Model: ZEROCLAW_MODEL or MODEL
-        if let Ok(model) = std::env::var("ZEROCLAW_MODEL").or_else(|_| std::env::var("MODEL"))
+        // Model: ZEROCLAW_MODEL, ZEROCLAW_DEFAULT_MODEL, or MODEL
+        if let Ok(model) = std::env::var("ZEROCLAW_MODEL")
+            .or_else(|_| std::env::var("ZEROCLAW_DEFAULT_MODEL"))
+            .or_else(|_| std::env::var("MODEL"))
             && !model.is_empty()
         {
             self.ensure_fallback_provider().model = Some(model);
@@ -11374,11 +11377,23 @@ impl Config {
             }
         }
 
-        // Storage connection URL (for remote backends): ZEROCLAW_STORAGE_DB_URL
-        if let Ok(db_url) = std::env::var("ZEROCLAW_STORAGE_DB_URL") {
+        // Storage connection URL (for remote backends):
+        // ZEROCLAW_STORAGE_DB_URL, ZEROCLAW_DB_URL, or DATABASE_URL
+        if let Ok(db_url) = std::env::var("ZEROCLAW_STORAGE_DB_URL")
+            .or_else(|_| std::env::var("ZEROCLAW_DB_URL"))
+            .or_else(|_| std::env::var("DATABASE_URL"))
+        {
             let db_url = db_url.trim();
             if !db_url.is_empty() {
                 self.storage.provider.config.db_url = Some(db_url.to_string());
+            }
+        }
+
+        // Memory backend override: ZEROCLAW_MEMORY_BACKEND
+        if let Ok(backend) = std::env::var("ZEROCLAW_MEMORY_BACKEND") {
+            let backend = backend.trim();
+            if !backend.is_empty() {
+                self.memory.backend = backend.to_string();
             }
         }
 
@@ -17427,7 +17442,7 @@ workspace_dir = "/zeroclaw-data/workspace"
 config_path = "/zeroclaw-data/.zeroclaw/config.toml"
 api_key = ""
 default_provider = "openrouter"
-default_model = "anthropic/claude-sonnet-4-20250514"
+default_model = "anthropic/claude-sonnet-4.6"
 default_temperature = 0.7
 
 [gateway]
